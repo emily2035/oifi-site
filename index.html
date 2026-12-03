@@ -190,7 +190,7 @@
         <a href="#join-oifi" class="hover:text-tealdeep transition-colors py-1">Join</a>
       </nav>
 
-      <!-- Right Actions: Support Us Popover/Panel Toggle + View HTML Source Drawer Toggle -->
+      <!-- Right Actions: Support Us Popover/Panel Toggle -->
       <div class="relative flex items-center gap-2.5 shrink-0">
         <button
           type="button"
@@ -200,16 +200,6 @@
           class="bg-tealdeep hover:bg-navy text-paper font-display font-bold text-xs uppercase tracking-[0.09em] px-4 py-2.5 rounded-[3px] transition-colors cursor-pointer"
         >
           Support Us
-        </button>
-
-        <button
-          type="button"
-          id="viewSourceBtn"
-          aria-expanded="false"
-          aria-controls="htmlSourceDrawer"
-          class="hidden sm:inline-flex items-center gap-1.5 bg-tealtint hover:bg-teal/20 text-tealdeep border border-teal/40 font-display font-bold text-[11px] uppercase tracking-wider px-3.5 py-2.5 rounded-[3px] transition-colors cursor-pointer"
-        >
-          <span>View HTML Source</span>
         </button>
 
         <!-- Mobile Menu Button -->
@@ -285,53 +275,20 @@
         <a href="https://pioneerimpactpartners.com" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold hover:text-tealdeep">
           Pioneer Impact Partners
         </a>
-        <button type="button" id="mobileViewSourceBtn" class="text-tealdeep font-display font-bold uppercase tracking-wider text-[11px]">
-          View HTML Source
-        </button>
+        <a href="mailto:connect@openimpactfinance.org" class="text-tealdeep font-semibold hover:text-navy">
+          connect@openimpactfinance.org
+        </a>
       </div>
     </div>
   </header>
-
-  <!-- ===================================================================== -->
-  <!-- TOGGLEABLE HTML SOURCE DRAWER                                         -->
-  <!-- ===================================================================== -->
-  <section id="htmlSourceDrawer" class="hidden bg-tealtint/50 border-b border-teal/30" aria-label="HTML Source Code Inspector">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-        <div>
-          <div class="kicker text-tealdeep">Standalone HTML Source</div>
-          <p class="text-sm text-ink">Inspect or copy the full standalone <code class="text-navy font-semibold">oifi.html</code> source code.</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            id="copySourceBtn"
-            class="bg-tealdeep hover:bg-navy text-paper font-display font-bold text-[11px] uppercase tracking-wider px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
-          >
-            Copy HTML
-          </button>
-          <button
-            type="button"
-            id="closeSourceBtn"
-            class="bg-paper hover:bg-mist text-ink border border-hairline font-display font-bold text-[11px] uppercase tracking-wider px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
-          >
-            Hide Source
-          </button>
-        </div>
-      </div>
-      <div id="sourceStatusMsg" class="hidden mb-2 text-xs font-semibold text-tealdeep">HTML source copied to clipboard.</div>
-      <pre class="bg-navy text-mist text-xs p-4 rounded-[3px] overflow-x-auto max-h-80 leading-relaxed"><code id="htmlSourceCode"></code></pre>
-    </div>
-  </section>
 
   <main id="top">
 
     <!-- ===================================================================== -->
     <!-- 2. HERO / OPENING SECTION                                             -->
-    <!-- Prominent Headline: Open Impact Finance Initiative & Open-Source     -->
-    <!-- Market Infrastructure; Smaller Supporting Text Immediately Below:      -->
-    <!-- Championing Reusable Transaction Infrastructure to Drive Sustainable    -->
-    <!-- Finance                                                               -->
+    <!-- Prominent Headline: Open Impact Finance Initiative; Smaller Supporting  -->
+    <!-- Text Immediately Below: Championing Reusable, Open-Source Transaction  -->
+    <!-- Infrastructure to Drive Sustainable Finance                           -->
     <!-- ===================================================================== -->
     <section class="bg-paper border-b border-hairline">
       <!-- Top Accent Stripe: Navy + Resilience Teal + Catalytic Amber -->
@@ -1145,7 +1102,7 @@
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- CLIENT-SIDE SCRIPT: DIAGRAM LAYERS, PARTNERSHIPS & SOURCE INSPECTOR   -->
+  <!-- CLIENT-SIDE SCRIPT: DIAGRAM LAYERS & PARTNERSHIPS                     -->
   <!-- ===================================================================== -->
   <script>
     (function () {
@@ -1329,83 +1286,6 @@
           applyPartnerFilter(btn.getAttribute('data-partner-tab') || 'all');
         });
       });
-
-      // HTML Source Drawer Toggle & Copy
-      const htmlSourceDrawer = document.getElementById('htmlSourceDrawer');
-      const viewSourceBtn = document.getElementById('viewSourceBtn');
-      const mobileViewSourceBtn = document.getElementById('mobileViewSourceBtn');
-      const closeSourceBtn = document.getElementById('closeSourceBtn');
-      const copySourceBtn = document.getElementById('copySourceBtn');
-      const sourceStatusMsg = document.getElementById('sourceStatusMsg');
-      const htmlSourceCode = document.getElementById('htmlSourceCode');
-
-      function renderSource() {
-        if (!htmlSourceCode) return;
-        htmlSourceCode.textContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      }
-
-      function setSourceDrawer(open) {
-        if (!htmlSourceDrawer) return;
-        if (open) {
-          renderSource();
-          htmlSourceDrawer.classList.remove('hidden');
-          htmlSourceDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        } else {
-          htmlSourceDrawer.classList.add('hidden');
-        }
-        if (viewSourceBtn) {
-          viewSourceBtn.setAttribute('aria-expanded', String(open));
-        }
-      }
-
-      if (viewSourceBtn) {
-        viewSourceBtn.addEventListener('click', function () {
-          const isOpen = htmlSourceDrawer && !htmlSourceDrawer.classList.contains('hidden');
-          setSourceDrawer(!isOpen);
-        });
-      }
-
-      if (mobileViewSourceBtn) {
-        mobileViewSourceBtn.addEventListener('click', function () {
-          if (mobileMenu) {
-            mobileMenu.classList.add('hidden');
-            if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
-          }
-          setSourceDrawer(true);
-        });
-      }
-
-      if (closeSourceBtn) {
-        closeSourceBtn.addEventListener('click', function () {
-          setSourceDrawer(false);
-        });
-      }
-
-      if (copySourceBtn && htmlSourceCode) {
-        copySourceBtn.addEventListener('click', function () {
-          renderSource();
-          const textarea = document.createElement('textarea');
-          textarea.value = htmlSourceCode.textContent || '';
-          textarea.setAttribute('readonly', '');
-          textarea.style.position = 'absolute';
-          textarea.style.left = '-9999px';
-          document.body.appendChild(textarea);
-          textarea.select();
-          try {
-            document.execCommand('copy');
-            if (sourceStatusMsg) {
-              sourceStatusMsg.textContent = 'HTML source copied to clipboard.';
-              sourceStatusMsg.classList.remove('hidden');
-            }
-          } catch (e) {
-            if (sourceStatusMsg) {
-              sourceStatusMsg.textContent = 'Select and copy the source directly from the code block above.';
-              sourceStatusMsg.classList.remove('hidden');
-            }
-          }
-          document.body.removeChild(textarea);
-        });
-      }
     })();
   </script>
 </body>
